@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ExploreWorld Travel Agency</title>
+
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      width: 100%;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 30px;
+      background: rgba(0,0,0,0.7);
+      z-index: 1000;
+    }
+
+    .navbar h2 { color: white; }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 16px;
+    }
+
+    .nav-links a:hover {
+      color: yellow;
+    }
+
+    /* HEADER WITH BACKGROUND */
+    header {
+      height: 100vh;
+      background: url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e') no-repeat center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 50px;
+      background: rgba(0,0,0,0.5);
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    /* CONTENT */
+    .content {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* LOGIN FORM */
+    .login-box {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.4);
+      width: 300px;
+    }
+
+    .login-box input {
+      width: 100%;
+      margin: 10px 0;
+      padding: 8px;
+    }
+
+    .close-btn {
+      background: red;
+      margin-top: 10px;
+    }
+
+    /* FOOTER */
+    footer {
+      background: black;
+      color: white;
+      text-align: center;
+      padding: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <div class="navbar">
+    <h2>ExploreWorld</h2>
+    <div class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Destinations</a>
+      <a href="#">Packages</a>
+      <a href="#" id="loginBtn">Login</a>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <h1>Plan Your Dream Trip</h1>
+  </header>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <h2>Best Travel Deals</h2>
+    <p>Click below to see today's offer!</p>
+    <button id="offerBtn">Show Offer</button>
+    <p id="offerText" style="margin-top:15px;font-weight:bold;"></p>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div class="login-box" id="loginForm">
+    <h3>Login</h3>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button id="loginSubmit">Login</button>
+    <button class="close-btn" id="closeLogin">Close</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2026 ExploreWorld Travel Agency | All Rights Reserved</p>
+  </footer>
+
+  <!-- JAVASCRIPT / JQUERY -->
+  <script>
+
+    // Show login form
+    $('#loginBtn').click(function() {
+      $('#loginForm').fadeIn();
+    });
+
+    // Close login form
+    $('#closeLogin').click(function() {
+      $('#loginForm').fadeOut();
+    });
+
+    // Offer button DOM manipulation
+    $('#offerBtn').click(function() {
+      $('#offerText').text("🔥 30% OFF on Goa Packages! Book Now!");
+    });
+
+    // Login validation
+    $('#loginSubmit').click(function() {
+      let user = $('#username').val();
+      let pass = $('#password').val();
+
+      if(user === "admin" && pass === "1234") {
+        alert("Login Successful!");
+        $('#loginForm').fadeOut();
+      } else {
+        alert("Invalid Credentials");
+      }
+    });
+
+  </script>
+
+</body>
+</html>
